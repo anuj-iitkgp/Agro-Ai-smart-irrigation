@@ -1,0 +1,7 @@
+streamlit>=1.32.0
+pandas>=2.0.0
+numpy>=1.24.0
+# Matches the training version on Python 3.10-3.13; falls back on Python 3.14+
+scikit-learn==1.6.1; python_version < "3.14"
+scikit-learn>=1.7.0; python_version >= "3.14"
+matplotlib>=3.7.0
