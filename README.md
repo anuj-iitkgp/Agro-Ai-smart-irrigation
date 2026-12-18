@@ -13,11 +13,15 @@ A machine learning web application built with **Streamlit** that recommends the 
 
 Evaluated on an 80/20 train-test split (`random_state=2`) of `combined_crop_dataset.csv` (2,200 rows, 22 crops):
 
-| Model | Test Accuracy | Key Hyperparameters |
-| :--- | :---: | :--- |
-| **Random Forest** *(Best)* | **99.55%** | `n_estimators=20, random_state=5` |
-| Logistic Regression | 95.23% | `random_state=2` |
-| Decision Tree | 90.00% | `criterion="entropy", max_depth=5, random_state=2` |
+![Model Comparison Chart](assets/model_comparison.png)
+
+| Model | Accuracy | Macro Precision | Macro Recall | Macro F1-Score | Key Hyperparameters |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Random Forest** *(Best)* | **99.55%** | **99.70%** | **99.43%** | **99.54%** | `n_estimators=20, random_state=5` |
+| Logistic Regression | 95.23% | 95.40% | 94.87% | 95.04% | `random_state=2` |
+| Decision Tree | 90.00% | 84.30% | 88.16% | 85.37% | `criterion="entropy", max_depth=5, random_state=2` |
+
+> **Why Random Forest wins:** It ensembles 20 decision trees to reduce variance and capture non-linear relationships across soil nutrients and weather parameters, outperforming both the linear Logistic Regression baseline (+4.32%) and the depth-limited Decision Tree (+9.55%).
 
 ## Project Structure
 
@@ -25,6 +29,8 @@ Evaluated on an 80/20 train-test split (`random_state=2`) of `combined_crop_data
 Agro-Ai-smart-irrigation/
 ├── app.py                           # Streamlit web application
 ├── requirements.txt                 # Python dependencies
+├── assets/
+│   └── model_comparison.png         # Model comparison chart shown above
 ├── RandomForest.pkl                 # Trained Random Forest model (99.55%)
 ├── LogisticRegression.pkl           # Trained Logistic Regression model (95.23%)
 ├── DecisionTree.pkl                 # Trained Decision Tree model (90.00%)
