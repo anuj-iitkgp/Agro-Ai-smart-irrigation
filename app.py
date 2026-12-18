@@ -255,7 +255,7 @@ def render_predict_page():
             humidity = st.number_input("Humidity (%)", min_value=0.0, max_value=100.0, value=82.0, step=0.1)
             rainfall = st.number_input("Rainfall (mm)", min_value=0.0, max_value=500.0, value=202.9, step=0.1)
 
-        submitted = st.form_submit_button("🌱 Predict Best Crop", type="primary", use_container_width=True)
+        submitted = st.form_submit_button("🌱 Predict Best Crop", type="primary", width="stretch")
 
     if submitted:
         input_values = {
@@ -293,7 +293,7 @@ def render_predict_page():
             top_probs["Crop"] = top_probs["Crop"].str.title()
             st.dataframe(
                 top_probs.style.format({"Confidence (%)": "{:.2f}%"}),
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 
@@ -368,7 +368,7 @@ def render_comparison_page():
     st.subheader("Detailed Summary")
     st.dataframe(
         comparison_df.style.format({"Accuracy (%)": "{:.2f}%"}),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -414,12 +414,12 @@ def render_dataset_page():
         else:
             filtered_df = df
 
-        st.dataframe(filtered_df.head(50), use_container_width=True)
+        st.dataframe(filtered_df.head(50), width="stretch")
         st.caption(f"Showing first {min(50, len(filtered_df))} of {len(filtered_df):,} matching rows.")
 
         # Basic summary statistics
         st.subheader("Summary Statistics")
-        st.dataframe(df.describe().round(2), use_container_width=True)
+        st.dataframe(df.describe().round(2), width="stretch")
 
         # Crop distribution bar chart
         if "label" in df.columns:

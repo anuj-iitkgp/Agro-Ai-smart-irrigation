@@ -50,4 +50,4 @@ streamlit run app.py
 
 The app will open automatically in your browser at `http://localhost:8501`.
 
-> **Note:** All `.pkl` models were trained with `scikit-learn==1.6.1`. `requirements.txt` pins `1.6.1` on Python `<3.14` and uses `>=1.7.0` on Python `3.14+` for compatibility.
+> **Note:** All `.pkl` models were trained with `scikit-learn==1.6.1`. Use Python `3.11`–`3.13` with `requirements.txt` for exact version compatibility (newer `scikit-learn >=1.8` breaks loading `RandomForest.pkl` and `DecisionTree.pkl`).
